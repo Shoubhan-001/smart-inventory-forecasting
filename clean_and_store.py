@@ -1,8 +1,9 @@
+from pathlib import Path
 import sqlite3
 import pandas as pd
 
 
-def clean_sales_data(csv_path: str = "data/sales.csv") -> pd.DataFrame:
+def clean_sales_data(csv_path: str = "data/raw/sales.csv") -> pd.DataFrame:
     df = pd.read_csv(csv_path)
 
     # 1. Standardize all dates to YYYY-MM-DD
@@ -33,6 +34,12 @@ def clean_sales_data(csv_path: str = "data/sales.csv") -> pd.DataFrame:
     return df
 
 
+def save_cleaned_csv(df: pd.DataFrame, output_path: str = "data/processed/sales_clean.csv") -> None:
+    out_file = Path(output_path)
+    out_file.parent.mkdir(parents=True, exist_ok=True)
+    df.to_csv(out_file, index=False)
+
+
 def save_to_sqlite(df: pd.DataFrame, db_path: str = "inventory.db") -> None:
     conn = sqlite3.connect(db_path)
     try:
@@ -43,6 +50,7 @@ def save_to_sqlite(df: pd.DataFrame, db_path: str = "inventory.db") -> None:
 
 
 if __name__ == "__main__":
-    cleaned_df = clean_sales_data("data/sales.csv")
-    save_to_sqlite(cleaned_df, "inventory.db")
-    print(f"Cleaned {len(cleaned_df)} rows and saved to inventory.db (table: sales_clean).")
+    cleaned_df = clean_sales_data()
+    save_cleaned_csv(cleaned_df)
+    save_to_sqlite(cleaned_df)
+    print(f"Cleaned {len(cleaned_df)} rows -> data/processed/sales_clean.csv & inventory.db (sales_clean)")

@@ -42,6 +42,27 @@
   <h1>7-Day Demand & Reorder Summary</h1>
   <p>Forecast data loaded from SQLite (<code>inventory.db</code>).</p>
 
+  <div style="display: flex; gap: 16px; align-items: center; margin-bottom: 16px; flex-wrap: wrap;">
+    <div style="padding: 12px 20px; background: #ffffff; border: 1px solid #d1d5db; border-radius: 8px;">
+      <strong>Total Products:</strong> {{ total_products }}
+    </div>
+
+    <input
+      type="text"
+      id="searchInput"
+      onkeyup="filterTable()"
+      placeholder="Search product or SKU..."
+      style="padding: 10px 12px; width: 260px; border: 1px solid #d1d5db; border-radius: 6px;"
+    />
+
+    <a
+      href="/download-report"
+      style="padding: 10px 16px; background: #1f4e78; color: #ffffff; text-decoration: none; border-radius: 6px;"
+    >
+      Download Excel Report
+    </a>
+  </div>
+
   <table>
     <thead>
       <tr>
@@ -74,5 +95,15 @@
       {% endfor %}
     </tbody>
   </table>
+
+  <script>
+    function filterTable() {
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const rows = document.querySelectorAll("table tbody tr");
+      rows.forEach((row) => {
+        row.style.display = row.innerText.toLowerCase().includes(query) ? "" : "none";
+      });
+    }
+  </script>
 </body>
 </html>

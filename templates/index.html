@@ -1,11 +1,109 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Smart Inventory System</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Inventory & Demand Forecasting</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 24px;
+      background-color: #f7f9fc;
+      color: #1f2937;
+    }
+    h1 {
+      margin-bottom: 6px;
+    }
+    p {
+      margin-top: 0;
+      color: #4b5563;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      margin-top: 16px;
+    }
+    th, td {
+      border: 1px solid #d1d5db;
+      padding: 10px 12px;
+      text-align: left;
+    }
+    th {
+      background-color: #1f4e78;
+      color: #ffffff;
+    }
+    tr:nth-child(even) {
+      background-color: #f3f6fa;
+    }
+  </style>
 </head>
 <body>
-    <h1>Smart Inventory & Demand Forecasting</h1>
-    <p>Project setup successful!</p>
+  <h1>7-Day Demand & Reorder Summary</h1>
+  <p>Forecast data loaded from SQLite (<code>inventory.db</code>).</p>
+
+  <div style="display: flex; gap: 16px; align-items: center; margin-bottom: 16px; flex-wrap: wrap;">
+    <div style="padding: 12px 20px; background: #ffffff; border: 1px solid #d1d5db; border-radius: 8px;">
+      <strong>Total Products:</strong> {{ total_products }}
+    </div>
+
+    <input
+      type="text"
+      id="searchInput"
+      onkeyup="filterTable()"
+      placeholder="Search product or SKU..."
+      style="padding: 10px 12px; width: 260px; border: 1px solid #d1d5db; border-radius: 6px;"
+    />
+
+    <a
+      href="/download-report"
+      style="padding: 10px 16px; background: #1f4e78; color: #ffffff; text-decoration: none; border-radius: 6px;"
+    >
+      Download Excel Report
+    </a>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Current Stock</th>
+        <th>Lead Time (Days)</th>
+        <th>Avg Daily Demand</th>
+        <th>Next 7d Forecast</th>
+        <th>Reorder Point</th>
+        <th>Suggested Order Qty</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in forecasts %}
+      <tr>
+        <td>{{ item.product_name }}</td>
+        <td>{{ item.current_stock }}</td>
+        <td>{{ item.lead_time_days }}</td>
+        <td>{{ item.avg_daily_demand }}</td>
+        <td>{{ item.forecast_next_7d }}</td>
+        <td>{{ item.reorder_point }}</td>
+        <td>{{ item.suggested_order_qty }}</td>
+        <td>{{ item.stock_status }}</td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="8">No forecast rows found. Run <code>forecast_inventory.py</code> first.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <script>
+    function filterTable() {
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const rows = document.querySelectorAll("table tbody tr");
+      rows.forEach((row) => {
+        row.style.display = row.innerText.toLowerCase().includes(query) ? "" : "none";
+      });
+    }
+  </script>
 </body>
 </html>

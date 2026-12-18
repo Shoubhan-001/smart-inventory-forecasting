@@ -17,3 +17,6 @@ venv/
 .DS_Store
 Thumbs.db
 venv/
+inventory_forecast_report.xlsx
+*.xlsx
+__pycache__/

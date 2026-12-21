@@ -19,3 +19,24 @@ python3 clean_and_store.py
 python3 forecast_inventory.py
 python3 export_report.py
 python3 app.py
+## Forecasting, Data Health & ML Evaluation (Days 6–8)
+
+- **Forecasting pipeline (`forecast_inventory.py`):** Uses read-only SQLite loading (`?mode=ro` with `closing()`), supports `--preview` without mutating the database, and keeps the baseline/moving-average forecast active with a fallback for single-row SKUs.
+- **Data health (`4,252` sales rows, `257` products, `0` duplicate product-date rows):**
+  - `113` products with 1 record
+  - `19` products with 2–6 records
+  - `125` products with 7+ records
+  - Average gap between records: `46.41` days (`3,838` gaps longer than 1 day)
+- **Stock status summary (`forecast_summary`, `257` rows):** `244` Reorder Soon, `10` Healthy, `3` Overstocked.
+- **Day 6 baseline backtest (`evaluate_baseline.py`):** `144` SKUs (`3,995` samples) → MAE `17.12`, RMSE `25.53`.
+- **Day 7 ML comparison (`evaluate_ml.py`, `scikit-learn` Ridge):** `131` SKUs (`1,171` test samples) → Baseline MAE `16.66` / RMSE `24.42` vs. Ridge ML MAE `19.61` / RMSE `29.99`. Ridge did not beat the baseline on short/noisy SKU histories, so the baseline remains active.
+```[cite: 1, 5, 6, 7]
+
+After pasting and saving `README.md`, run these commands in the terminal:
+
+```bash
+git status
+git add forecast_inventory.py README.md
+git commit -m "Day 8: read-only forecast loader, CLI preview, and ML notes"
+git push origin feature/ml-forecast
+```[cite: 7]

@@ -1,6 +1,23 @@
 from pathlib import Path
+import re
 import sqlite3
 import pandas as pd
+
+
+def clean_product_name(name: str) -> str:
+    s = str(name).strip()
+    # Unescape doubled CSV quotes
+    s = re.sub(r'"{2,}', '"', s)
+    # Strip unbalanced outer quotes while preserving meaningful paired inner quotes
+    if s.startswith('"') and not s.endswith('"'):
+        s = s[1:]
+    elif s.endswith('"') and not s.startswith('"'):
+        s = s[:-1]
+    elif len(s) >= 2 and s.startswith('"') and s.endswith('"'):
+        s = s[1:-1].strip()
+    # Normalize accidental repeated spaces
+    s = re.sub(r"\s{2,}", " ", s).strip()
+    return s
 
 
 def clean_sales_data(csv_path: str = "data/raw/sales.csv") -> pd.DataFrame:
@@ -11,8 +28,9 @@ def clean_sales_data(csv_path: str = "data/raw/sales.csv") -> pd.DataFrame:
     df = df.dropna(subset=["date", "product_name"]).copy()
     df["date"] = df["date"].dt.strftime("%Y-%m-%d")
 
-    # 2. Clean text column
-    df["product_name"] = df["product_name"].astype(str).str.strip()
+    # 2. Clean text column and remove unnecessary quotation marks
+    df["product_name"] = df["product_name"].map(clean_product_name)
+    df = df[df["product_name"] != ""].copy()
 
     # 3. Convert numeric columns and handle missing/invalid values
     df["units_sold"] = pd.to_numeric(df["units_sold"], errors="coerce")

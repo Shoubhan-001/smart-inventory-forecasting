@@ -9,20 +9,52 @@ DB_PATH = BASE_DIR / "inventory.db"
 REPORT_PATH = BASE_DIR / "inventory_forecast_report.xlsx"
 
 
-def get_forecasts(db_path: Path = DB_PATH):
-    conn = sqlite3.connect(db_path)
+def get_forecasts(db_path=None):
+
+    if db_path is None:
+        db_path = DB_PATH
+
+    db_path = Path(db_path)
+
+    if not db_path.is_file():
+        raise FileNotFoundError("Inventory database not found.")
+
+    conn = sqlite3.connect(
+        db_path.resolve().as_uri() + "?mode=ro",
+        uri=True
+    )
+
     conn.row_factory = sqlite3.Row
 
     try:
         rows = conn.execute("SELECT * FROM forecast_summary").fetchall()
         return [dict(row) for row in rows]
+
     finally:
         conn.close()
 
 
 @app.route("/")
 def home():
-    forecasts = get_forecasts()
+
+    try:
+        forecasts = get_forecasts()
+
+    except FileNotFoundError:
+        abort(
+            503,
+            description="Inventory database not found. "
+                        "Run clean_and_store.py and forecast_inventory.py first."
+        )
+
+    except sqlite3.Error:
+        app.logger.exception("Unable to load inventory forecasts")
+
+        abort(
+            503,
+            description="Inventory forecast data is unavailable. "
+                        "Check the database and regenerate the forecasts."
+        )
 
     total_products = len(forecasts)
 
@@ -53,10 +85,11 @@ def home():
 
 @app.route("/download-report")
 def download_report():
-    if not REPORT_PATH.exists():
+
+    if not REPORT_PATH.is_file():
         abort(
             404,
-            description="inventory_forecast_report.xlsx not found. Run export_report.py first."
+            description="Excel report not found. Run export_report.py first."
         )
 
     return send_file(REPORT_PATH, as_attachment=True)

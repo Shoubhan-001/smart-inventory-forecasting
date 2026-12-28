@@ -1,6 +1,4 @@
 date,product_name,units_sold,stock_left,lead_time_days
-2015-07-25,"""Adams """"While You Were Out"""" Message Pads""",51,50,5
-2015-06-14,"""Addiss Metal Binder Clips",12,50,5
 2015-11-06,1 Stacking Storage Drawers,33,50,5
 2015-11-17,"1-, Tonkins Steel Grame",29,50,5
 2016-04-23,10 Colored Short Pencils,5,50,5
@@ -191,6 +189,8 @@ date,product_name,units_sold,stock_left,lead_time_days
 2015-08-31,600 Series Non-Flip,21,50,5
 2016-09-15,600 Series Non-Flip,23,50,5
 2014-06-05,Actisan Binder Labels,30,50,5
+2015-07-25,"Adams ""While You Were Out"" Message Pads",51,50,5
+2015-06-14,Addiss Metal Binder Clips,12,50,5
 2015-11-08,Adesso Programmable 142-Key Keybbard,38,50,5
 2013-02-23,Adesso Programmable 142-Key Keyboard,8,50,5
 2013-04-09,Adesso Programmable 142-Key Keyboard,10,50,5
@@ -1605,15 +1605,15 @@ date,product_name,units_sold,stock_left,lead_time_days
 2017-01-19,Artisan Hanging File Binders,19,50,5
 2017-01-24,Artisan Hanging File Binders,31,50,5
 2014-01-14,Artisan Hanging File Bins,25,50,5
-2014-02-25,Artisan Heavy-Duty EZD  Binder With Locking Rings,35,50,5
-2014-03-11,Artisan Heavy-Duty EZD  Binder With Locking Rings,42,50,5
-2014-12-26,Artisan Heavy-Duty EZD  Binder With Locking Rings,44,50,5
-2015-04-26,Artisan Heavy-Duty EZD  Binder With Locking Rings,3,50,5
-2015-09-07,Artisan Heavy-Duty EZD  Binder With Locking Rings,2,50,5
-2015-10-08,Artisan Heavy-Duty EZD  Binder With Locking Rings,38,50,5
-2016-09-05,Artisan Heavy-Duty EZD  Binder With Locking Rings,34,50,5
-2016-12-31,Artisan Heavy-Duty EZD  Binder With Locking Rings,19,50,5
-2016-06-15,"Artisan Heavy-Duty EZD  Binder With Locking Rings, Label Holders",16,50,5
+2014-02-25,Artisan Heavy-Duty EZD Binder With Locking Rings,35,50,5
+2014-03-11,Artisan Heavy-Duty EZD Binder With Locking Rings,42,50,5
+2014-12-26,Artisan Heavy-Duty EZD Binder With Locking Rings,44,50,5
+2015-04-26,Artisan Heavy-Duty EZD Binder With Locking Rings,3,50,5
+2015-09-07,Artisan Heavy-Duty EZD Binder With Locking Rings,2,50,5
+2015-10-08,Artisan Heavy-Duty EZD Binder With Locking Rings,38,50,5
+2016-09-05,Artisan Heavy-Duty EZD Binder With Locking Rings,34,50,5
+2016-12-31,Artisan Heavy-Duty EZD Binder With Locking Rings,19,50,5
+2016-06-15,"Artisan Heavy-Duty EZD Binder With Locking Rings, Label Holders",16,50,5
 2016-11-22,Artisan Henging File Binders,30,50,5
 2013-09-27,"Artisan Hi-Liter Bluorescent Highlighter, Yellow Ink",16,50,5
 2017-01-27,"Artisan Hi-Liter Bluorescent Highlighter, Yellow Ink",23,50,5
@@ -1714,7 +1714,7 @@ date,product_name,units_sold,stock_left,lead_time_days
 2015-11-05,"Artisan Hi-Liter GlideStik Fluorescent Highlighter, Yellow Ink",48,50,5
 2016-11-26,"Artisan Hi-Liter GlideStik Fluorescent Highlighter, Yellow Ink",19,50,5
 2013-08-17,"Artisan Hi-Liter GlideStik Fluorescent Task Lamp with Clamp Arm, Light Gray",29,50,5
-2015-08-24,Artisan Hi-Liter Heavy-Duty EZD  Binder With Locking Rings,46,50,5
+2015-08-24,Artisan Hi-Liter Heavy-Duty EZD Binder With Locking Rings,46,50,5
 2013-05-28,Artisan Hi-Liter Pen Style Six-Color Fluorescent Set,1,50,5
 2013-05-29,Artisan Hi-Liter Pen Style Six-Color Fluorescent Set,23,50,5
 2013-07-23,Artisan Hi-Liter Pen Style Six-Color Fluorescent Set,37,50,5
@@ -4003,40 +4003,7 @@ date,product_name,units_sold,stock_left,lead_time_days
 2017-04-01,TechSavi Internet Navigator Keyboard,39,50,5
 2016-09-25,Tmeady Box Cutter Scissors,42,50,5
 2014-05-17,TychSavi Access Keyboard,31,50,5
-2013-02-22,"TypeRight  Top-Opening Peel & Seel  Envelopes, Gray",11,50,5
-2013-06-07,"TypeRight  Top-Opening Peel & Seel  Envelopes, Gray",106,50,5
-2014-02-22,"TypeRight  Top-Opening Peel & Seel  Envelopes, Gray",40,50,5
-2014-05-19,"TypeRight  Top-Opening Peel & Seel  Envelopes, Gray",27,50,5
-2014-11-10,"TypeRight  Top-Opening Peel & Seel  Envelopes, Gray",34,50,5
-2014-12-03,"TypeRight  Top-Opening Peel & Seel  Envelopes, Gray",2,50,5
-2015-02-02,"TypeRight  Top-Opening Peel & Seel  Envelopes, Gray",26,50,5
-2015-04-02,"TypeRight  Top-Opening Peel & Seel  Envelopes, Gray",18,50,5
-2015-04-05,"TypeRight  Top-Opening Peel & Seel  Envelopes, Gray",8,50,5
-2015-08-28,"TypeRight  Top-Opening Peel & Seel  Envelopes, Gray",44,50,5
-2015-08-31,"TypeRight  Top-Opening Peel & Seel  Envelopes, Gray",10,50,5
-2016-03-02,"TypeRight  Top-Opening Peel & Seel  Envelopes, Gray",47,50,5
-2016-03-09,"TypeRight  Top-Opening Peel & Seel  Envelopes, Gray",20,50,5
-2016-03-12,"TypeRight  Top-Opening Peel & Seel  Envelopes, Gray",40,50,5
-2016-03-29,"TypeRight  Top-Opening Peel & Seel  Envelopes, Gray",2,50,5
-2016-05-04,"TypeRight  Top-Opening Peel & Seel  Envelopes, Gray",10,50,5
-2016-05-22,"TypeRight  Top-Opening Peel & Seel  Envelopes, Gray",4,50,5
-2016-12-01,"TypeRight  Top-Opening Peel & Seel  Envelopes, Gray",25,50,5
-2016-12-10,"TypeRight  Top-Opening Peel & Seel  Envelopes, Gray",38,50,5
-2013-02-05,"TypeRight  Top-Opening Peel & Seel Envelopes, Plain White",26,50,5
-2013-05-20,"TypeRight  Top-Opening Peel & Seel Envelopes, Plain White",41,50,5
-2013-08-30,"TypeRight  Top-Opening Peel & Seel Envelopes, Plain White",50,50,5
-2013-11-18,"TypeRight  Top-Opening Peel & Seel Envelopes, Plain White",50,50,5
-2014-02-22,"TypeRight  Top-Opening Peel & Seel Envelopes, Plain White",8,50,5
-2014-10-20,"TypeRight  Top-Opening Peel & Seel Envelopes, Plain White",21,50,5
-2014-10-28,"TypeRight  Top-Opening Peel & Seel Envelopes, Plain White",39,50,5
-2014-12-03,"TypeRight  Top-Opening Peel & Seel Envelopes, Plain White",2,50,5
-2015-01-02,"TypeRight  Top-Opening Peel & Seel Envelopes, Plain White",5,50,5
-2015-07-14,"TypeRight  Top-Opening Peel & Seel Envelopes, Plain White",4,50,5
-2016-02-14,"TypeRight  Top-Opening Peel & Seel Envelopes, Plain White",28,50,5
-2016-08-24,"TypeRight  Top-Opening Peel & Seel Envelopes, Plain White",18,50,5
-2016-12-02,"TypeRight  Top-Opening Peel & Seel Envelopes, Plain White",14,50,5
-2017-05-02,"TypeRight  Top-Opening Peel & Seel Envelopes, Plain White",36,50,5
-2013-05-31,"TypeRight Side-Opening Peel & Seel  Envelopes, Gray",6,50,5
+2013-05-31,"TypeRight Side-Opening Peel & Seel Envelopes, Gray",6,50,5
 2013-02-25,TypeRight Side-Opening Peel & Seel Expanding Envelopes,42,50,5
 2013-03-06,TypeRight Side-Opening Peel & Seel Expanding Envelopes,38,50,5
 2013-04-07,TypeRight Side-Opening Peel & Seel Expanding Envelopes,30,50,5
@@ -4069,6 +4036,39 @@ date,product_name,units_sold,stock_left,lead_time_days
 2016-10-27,TypeRight Side-Opening Peel & Seel Expanding Envelopes,4,50,5
 2016-12-08,TypeRight Side-Opening Peel & Seel Expanding Envelopes,36,50,5
 2016-12-10,TypeRight Side-Opening Peel & Seel Expanding Envelopes,30,50,5
+2013-02-22,"TypeRight Top-Opening Peel & Seel Envelopes, Gray",11,50,5
+2013-06-07,"TypeRight Top-Opening Peel & Seel Envelopes, Gray",106,50,5
+2014-02-22,"TypeRight Top-Opening Peel & Seel Envelopes, Gray",40,50,5
+2014-05-19,"TypeRight Top-Opening Peel & Seel Envelopes, Gray",27,50,5
+2014-11-10,"TypeRight Top-Opening Peel & Seel Envelopes, Gray",34,50,5
+2014-12-03,"TypeRight Top-Opening Peel & Seel Envelopes, Gray",2,50,5
+2015-02-02,"TypeRight Top-Opening Peel & Seel Envelopes, Gray",26,50,5
+2015-04-02,"TypeRight Top-Opening Peel & Seel Envelopes, Gray",18,50,5
+2015-04-05,"TypeRight Top-Opening Peel & Seel Envelopes, Gray",8,50,5
+2015-08-28,"TypeRight Top-Opening Peel & Seel Envelopes, Gray",44,50,5
+2015-08-31,"TypeRight Top-Opening Peel & Seel Envelopes, Gray",10,50,5
+2016-03-02,"TypeRight Top-Opening Peel & Seel Envelopes, Gray",47,50,5
+2016-03-09,"TypeRight Top-Opening Peel & Seel Envelopes, Gray",20,50,5
+2016-03-12,"TypeRight Top-Opening Peel & Seel Envelopes, Gray",40,50,5
+2016-03-29,"TypeRight Top-Opening Peel & Seel Envelopes, Gray",2,50,5
+2016-05-04,"TypeRight Top-Opening Peel & Seel Envelopes, Gray",10,50,5
+2016-05-22,"TypeRight Top-Opening Peel & Seel Envelopes, Gray",4,50,5
+2016-12-01,"TypeRight Top-Opening Peel & Seel Envelopes, Gray",25,50,5
+2016-12-10,"TypeRight Top-Opening Peel & Seel Envelopes, Gray",38,50,5
+2013-02-05,"TypeRight Top-Opening Peel & Seel Envelopes, Plain White",26,50,5
+2013-05-20,"TypeRight Top-Opening Peel & Seel Envelopes, Plain White",41,50,5
+2013-08-30,"TypeRight Top-Opening Peel & Seel Envelopes, Plain White",50,50,5
+2013-11-18,"TypeRight Top-Opening Peel & Seel Envelopes, Plain White",50,50,5
+2014-02-22,"TypeRight Top-Opening Peel & Seel Envelopes, Plain White",8,50,5
+2014-10-20,"TypeRight Top-Opening Peel & Seel Envelopes, Plain White",21,50,5
+2014-10-28,"TypeRight Top-Opening Peel & Seel Envelopes, Plain White",39,50,5
+2014-12-03,"TypeRight Top-Opening Peel & Seel Envelopes, Plain White",2,50,5
+2015-01-02,"TypeRight Top-Opening Peel & Seel Envelopes, Plain White",5,50,5
+2015-07-14,"TypeRight Top-Opening Peel & Seel Envelopes, Plain White",4,50,5
+2016-02-14,"TypeRight Top-Opening Peel & Seel Envelopes, Plain White",28,50,5
+2016-08-24,"TypeRight Top-Opening Peel & Seel Envelopes, Plain White",18,50,5
+2016-12-02,"TypeRight Top-Opening Peel & Seel Envelopes, Plain White",14,50,5
+2017-05-02,"TypeRight Top-Opening Peel & Seel Envelopes, Plain White",36,50,5
 2013-02-05,UGen RF Keyboard,8,50,5
 2015-05-20,UGen RF Keyboard,39,50,5
 2016-10-15,UGen RF Keyboard,1,50,5

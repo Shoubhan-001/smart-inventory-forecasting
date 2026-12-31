@@ -494,3 +494,64 @@ tbody tr:hover {
         padding: 16px;
     }
 }
+/* =========================
+   FINAL UI POLISH
+========================= */
+
+/* Consistent muted amber */
+
+.kpi-card.reorder {
+    border-top-color: #b88a3a;
+}
+
+.reorder h2 {
+    color: #8a611b;
+}
+
+.status-reorder {
+    background: #f4ead8;
+    color: #80591c;
+}
+
+/* Improved KPI readability */
+
+.kpi-card span {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.kpi-card h2 {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Prototype assumptions */
+
+.dashboard-header .prototype-note {
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.5;
+    margin-top: 8px;
+}
+
+/* Inventory insight percentages */
+
+.insight-item strong {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.insight-item .insight-percent {
+    font-size: 13px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+/* Navigation spacing */
+
+#overview,
+#analytics,
+#inventory,
+#reports {
+    scroll-margin-top: 20px;
+}

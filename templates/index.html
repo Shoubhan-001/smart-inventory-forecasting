@@ -2,11 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Smart Inventory Dashboard</title>
+    <title>StockSmart Dashboard</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
@@ -15,6 +13,10 @@
 </head>
 
 <body>
+
+{% macro stock_percent(count) -%}
+    {{ "%.1f" | format(count * 100 / total_products if total_products else 0) }}%
+{%- endmacro %}
 
 <div class="dashboard">
 
@@ -27,44 +29,42 @@
             <p>Inventory Intelligence</p>
         </div>
 
-        <div class="nav-heading">WORKSPACE</div>
-
         <nav class="navigation">
-            <a href="#overview" class="nav-link active">Overview</a>
-            <a href="#inventory" class="nav-link">Inventory</a>
-            <a href="#analytics" class="nav-link">Analytics</a>
-            <a href="{{ url_for('download_report') }}"
-               class="nav-link">Reports</a>
-        </nav>
+    <a href="#overview" class="nav-link active">Overview</a>
+    <a href="#analytics" class="nav-link">Analytics</a>
+    <a href="#inventory" class="nav-link">Inventory</a>
+    <a href="#reports" class="nav-link">Reports</a>
+</nav>
 
         <div class="sidebar-footer">
-            <p>Smart Inventory System</p>
+            <p>StockSmart</p>
             <small>Version 1.0</small>
         </div>
 
     </aside>
 
-
     <!-- MAIN CONTENT -->
 
     <main class="main-content">
 
-        <!-- HEADER -->
-
         <header class="dashboard-header" id="overview">
 
             <div>
-                <h1>Inventory Dashboard</h1>
+                <h1>StockSmart Dashboard</h1>
                 <p>Monitor inventory, forecast demand and optimize stock.</p>
-            </div>
 
+                <p class="prototype-note">
+                    Note: Prototype assumptions applied
+                    (initial stock = 50 units, lead time = 5 days).
+                </p>
+            </div>
             <a href="{{ url_for('download_report') }}"
-               class="download-btn">
+               class="download-btn"
+               id="reports">
                 Download Excel Report
             </a>
 
         </header>
-
 
         <!-- KPI CARDS -->
 
@@ -96,7 +96,6 @@
 
         </section>
 
-
         <!-- INVENTORY ANALYTICS -->
 
         <section class="analytics-grid" id="analytics">
@@ -107,7 +106,10 @@
                 <p>Distribution of current stock conditions</p>
 
                 <div class="chart-container">
-                    <canvas id="inventoryChart"></canvas>
+                    <canvas id="inventoryChart"
+                            role="img"
+                            aria-label="Inventory status distribution">
+                    </canvas>
                 </div>
 
             </div>
@@ -119,17 +121,32 @@
 
                 <div class="insight-item">
                     <span>Healthy Products</span>
-                    <strong>{{ healthy_count }}</strong>
+                    <strong>
+                        {{ healthy_count }}
+                        <span class="insight-percent">
+                            ({{ stock_percent(healthy_count) }})
+                        </span>
+                    </strong>
                 </div>
 
                 <div class="insight-item">
                     <span>Products Needing Reorder</span>
-                    <strong>{{ reorder_count }}</strong>
+                    <strong>
+                        {{ reorder_count }}
+                        <span class="insight-percent">
+                            ({{ stock_percent(reorder_count) }})
+                        </span>
+                    </strong>
                 </div>
 
                 <div class="insight-item">
                     <span>Overstocked Products</span>
-                    <strong>{{ overstocked_count }}</strong>
+                    <strong>
+                        {{ overstocked_count }}
+                        <span class="insight-percent">
+                            ({{ stock_percent(overstocked_count) }})
+                        </span>
+                    </strong>
                 </div>
 
                 <div class="insight-item">
@@ -140,7 +157,6 @@
             </div>
 
         </section>
-
 
         <!-- INVENTORY TABLE -->
 
@@ -184,19 +200,11 @@
                         <tr class="product-row">
 
                             <td>{{ item.product_name }}</td>
-
                             <td>{{ item.current_stock }}</td>
-
                             <td>{{ item.lead_time_days }}</td>
-
-                            <td>
-                                {{ item.avg_daily_demand | round(2) }}
-                            </td>
-
+                            <td>{{ item.avg_daily_demand | round(2) }}</td>
                             <td>{{ item.forecast_next_7d }}</td>
-
                             <td>{{ item.reorder_point }}</td>
-
                             <td>{{ item.suggested_order_qty }}</td>
 
                             <td>
@@ -237,22 +245,108 @@
 
         </section>
 
-
         <!-- FOOTER -->
 
         <footer class="main-footer">
-            Smart Inventory & Demand Forecasting System
+            StockSmart | Inventory Management & Demand Forecasting
         </footer>
 
     </main>
 
 </div>
 
-
-<!-- JAVASCRIPT -->
-
 <script>
 
+    // Sidebar Navigation and Scrollspy
+
+const navLinks = document.querySelectorAll(".nav-link");
+
+const sections = [
+    document.getElementById("overview"),
+    document.getElementById("analytics"),
+    document.getElementById("inventory")
+];
+
+function updateActiveNavigation() {
+
+    const currentHash = window.location.hash || "#overview";
+
+    navLinks.forEach(function(link) {
+
+        const isActive = link.getAttribute("href") === currentHash;
+
+        link.classList.toggle("active", isActive);
+
+        if (isActive) {
+            link.setAttribute("aria-current", "location");
+        } else {
+            link.removeAttribute("aria-current");
+        }
+
+    });
+}
+
+function syncNavigationWithScroll() {
+
+    let currentSection = "overview";
+
+    const activeLine = Math.min(180, window.innerHeight * 0.25);
+
+    sections.forEach(function(section) {
+
+        if (section.getBoundingClientRect().top <= activeLine) {
+            currentSection = section.id;
+        }
+
+    });
+
+    // Detect the inventory section at the bottom of the page
+
+    if (
+        window.scrollY > 0 &&
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 5
+    ) {
+        currentSection = "inventory";
+    }
+
+    // Preserve Reports when its download control is selected
+
+    if (
+        currentSection === "overview" &&
+        window.location.hash === "#reports"
+    ) {
+        currentSection = "reports";
+    }
+
+    const newHash = "#" + currentSection;
+
+    if (window.location.hash !== newHash) {
+        history.replaceState(null, "", newHash);
+    }
+
+    updateActiveNavigation();
+}
+
+let scrollTimer;
+
+window.addEventListener("scroll", function() {
+
+    clearTimeout(scrollTimer);
+
+    scrollTimer = setTimeout(syncNavigationWithScroll, 120);
+
+}, { passive: true });
+
+window.addEventListener("hashchange", function() {
+
+    clearTimeout(scrollTimer);
+
+    updateActiveNavigation();
+
+});
+
+updateActiveNavigation();
     // Product Search
 
     const searchInput = document.getElementById("productSearch");
@@ -290,6 +384,48 @@
     filterProducts();
 
 
+    // Dynamic Doughnut Center Label
+
+    const totalProducts = {{ total_products | tojson }};
+
+    const centerLabel = {
+
+        id: "centerLabel",
+
+        afterDraw(chart) {
+
+            const arc = chart.getDatasetMeta(0).data[0];
+
+            if (!arc || arc.innerRadius < 15) {
+                return;
+            }
+
+            const ctx = chart.ctx;
+            const x = arc.x;
+            const y = arc.y;
+            const radius = arc.innerRadius;
+
+            const numberSize = Math.min(32, radius * 0.48);
+            const labelSize = Math.min(13, radius * 0.23);
+
+            ctx.save();
+
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+
+            ctx.font = `bold ${numberSize}px Arial`;
+            ctx.fillStyle = "#1e293b";
+            ctx.fillText(totalProducts, x, y - 9, radius * 1.6);
+
+            ctx.font = `${labelSize}px Arial`;
+            ctx.fillStyle = "#64748b";
+            ctx.fillText("Total Products", x, y + 15, radius * 1.6);
+
+            ctx.restore();
+        }
+    };
+
+
     // Inventory Status Chart
 
     if (typeof Chart !== "undefined") {
@@ -299,6 +435,8 @@
         new Chart(ctx, {
 
             type: "doughnut",
+
+            plugins: [centerLabel],
 
             data: {
                 labels: [
@@ -316,13 +454,13 @@
 
                     backgroundColor: [
                         "#22c55e",
-                        "#f59e0b",
+                        "#b88a3a",
                         "#ef4444"
                     ],
 
                     borderWidth: 3,
                     borderColor: "#ffffff",
-                    hoverOffset: 8
+                    hoverOffset: 4
                 }]
             },
 
